@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murat Alkaptan - Full Stack Developer</title>
+    <meta name="description" content="Full Stack Developer & Database Specialist at Takasbank, specializing in Java Spring Boot, React, and AI-driven solutions.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#6366f1',
+                            dark: '#4f46e5',
+                        },
+                        secondary: '#8b5cf6',
+                        accent: '#14b8a6',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-900 text-slate-100">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-display font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        MA
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                
+                <!-- Language Toggle -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="lang-toggle" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors">
+                        <span class="font-semibold">EN</span>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 border-t border-slate-700">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="mobile-nav-link">Home</a>
+                <a href="#about" class="mobile-nav-link">About</a>
+                <a href="#experience" class="mobile-nav-link">Experience</a>
+                <a href="#projects" class="mobile-nav-link">Projects</a>
+                <a href="#skills" class="mobile-nav-link">Skills</a>
+                <a href="#contact" class="mobile-nav-link">Contact</a>
+                <button id="lang-toggle-mobile" class="w-full text-left mobile-nav-link">
+                    Language: <span class="font-semibold">EN</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-slate-900 to-secondary/20"></div>
+        <div class="absolute inset-0" id="particles"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-display font-bold mb-6 animate-fade-in">
+                    <span class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                        Murat Alkaptan
+                    </span>
+                </h1>
+                <p class="text-2xl md:text-3xl text-slate-300 mb-4 font-semibold">
+                    Full Stack Developer & Database Specialist
+                </p>
+                <p class="text-lg md:text-xl text-slate-400 mb-8 max-w-2xl mx-auto">
+                    Building innovative solutions at Takasbank | AI & Cybersecurity Enthusiast | Teknofest Robotics Competitor
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                    <a href="#projects" class="px-8 py-3 bg-gradient-to-r from-primary to-secondary rounded-lg font-semibold hover:shadow-lg hover:shadow-primary/50 transition-all transform hover:scale-105">
+                        View Projects
+                    </a>
+                    <a href="#contact" class="px-8 py-3 border-2 border-primary rounded-lg font-semibold hover:bg-primary/10 transition-all">
+                        Contact Me
+                    </a>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="flex justify-center space-x-6">
+                    <a href="https://github.com/MuratAlkaptan" target="_blank" class="social-icon" aria-label="GitHub">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:muratalkaptan1@gmail.com" class="social-icon" aria-label="Email">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg text-slate-300 mb-4 leading-relaxed">
+                        I'm a <span class="text-primary font-semibold">Full Stack Developer</span> at <span class="text-accent font-semibold">Takas ve Saklama Bankası A.Ş. (Takasbank)</span>, part of the Borsa Istanbul Group, where I work on critical financial technology infrastructure connecting Turkey's capital markets.
+                    </p>
+                    <p class="text-lg text-slate-300 mb-4 leading-relaxed">
+                        Currently pursuing my Bachelor's degree in <span class="font-semibold">Computer Engineering</span> at Kadir Has University with a <span class="text-accent">3.57 GPA</span> and a <span class="text-primary">100% Merit Scholarship</span>, I'm passionate about building innovative solutions at the intersection of technology and real-world impact.
+                    </p>
+                    <p class="text-lg text-slate-300 leading-relaxed">
+                        Beyond backend and frontend development, I'm actively researching <span class="text-secondary font-semibold">AI-driven cybersecurity</span> solutions and have hands-on experience with <span class="text-accent">autonomous robotics</span> from competing in the prestigious Teknofest competition.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="glass-card p-6">
+                        <h3 class="text-xl font-display font-semibold text-primary mb-2">🏦 Financial Technology</h3>
+                        <p class="text-slate-300">Big data processing and integration for Turkey's capital markets infrastructure</p>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h3 class="text-xl font-display font-semibold text-secondary mb-2">🔒 Cybersecurity AI</h3>
+                        <p class="text-slate-300">Developing LLM-powered threat detection and automated reporting systems</p>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h3 class="text-xl font-display font-semibold text-accent mb-2">🤖 Autonomous Robotics</h3>
+                        <p class="text-slate-300">Deep learning for object detection and autonomous navigation systems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title">Experience</h2>
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-accent hidden md:block"></div>
+                
+                <div class="space-y-12">
+                    <!-- Research Assistant -->
+                    <div class="relative">
+                        <div class="md:ml-20">
+                            <div class="glass-card p-8 hover:shadow-xl hover:shadow-primary/20 transition-all">
+                                <div class="absolute left-8 w-4 h-4 bg-primary rounded-full hidden md:block" style="margin-left: -2.125rem; margin-top: 0.5rem;"></div>
+                                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                    <div>
+                                        <h3 class="text-2xl font-display font-bold text-white mb-1">Research Assistant</h3>
+                                        <p class="text-xl text-accent font-semibold">KHAS CCIP CyberSecurity Community</p>
+                                    </div>
+                                    <div class="text-slate-400 mt-2 md:mt-0">
+                                        <span class="px-4 py-1 bg-primary/20 rounded-full text-sm">2025 - Current</span>
+                                    </div>
+                                </div>
+                                <p class="text-slate-300 mb-4 leading-relaxed">
+                                    Currently developing an AI-driven cybersecurity threat detection and reporting system designed to generate actionable, standards-compliant reports. The project leverages NLP and LLM technologies to automate threat analysis and provide tailored recommendations for preventing future attacks.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="tech-badge">NLP</span>
+                                    <span class="tech-badge">LLM</span>
+                                    <span class="tech-badge">Cybersecurity</span>
+                                    <span class="tech-badge">AI/ML</span>
+                                    <span class="tech-badge">Threat Detection</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Software Engineer Intern -->
+                    <div class="relative">
+                        <div class="md:ml-20">
+                            <div class="glass-card p-8 hover:shadow-xl hover:shadow-secondary/20 transition-all">
+                                <div class="absolute left-8 w-4 h-4 bg-secondary rounded-full hidden md:block" style="margin-left: -2.125rem; margin-top: 0.5rem;"></div>
+                                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                    <div>
+                                        <h3 class="text-2xl font-display font-bold text-white mb-1">Software Engineer Intern</h3>
+                                        <p class="text-xl text-accent font-semibold">Takas ve Saklama Bankası A.Ş.</p>
+                                    </div>
+                                    <div class="text-slate-400 mt-2 md:mt-0">
+                                        <span class="px-4 py-1 bg-secondary/20 rounded-full text-sm">July - August 2025</span>
+                                    </div>
+                                </div>
+                                <p class="text-slate-300 mb-4 leading-relaxed">
+                                    Gained hands-on experience in big data processing and financial technologies while working in an integration team focusing on the connection between Borsa İstanbul and Takasbank. Developed a full-stack project that processed large datasets to deliver actionable insights for end users.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="tech-badge">Java Spring Boot</span>
+                                    <span class="tech-badge">Big Data</span>
+                                    <span class="tech-badge">Financial Tech</span>
+                                    <span class="tech-badge">Full Stack</span>
+                                    <span class="tech-badge">Integration</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- DRONOS Project -->
+                <div class="project-card group">
+                    <div class="h-48 bg-gradient-to-br from-primary to-purple-600 rounded-t-xl flex items-center justify-center text-6xl">
+                        🤖
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-display font-bold text-white mb-2 group-hover:text-primary transition-colors">DRONOS</h3>
+                        <p class="text-sm text-accent font-semibold mb-3">TEKNOFEST UGV Competition | 2024-2025</p>
+                        <p class="text-slate-300 mb-4 leading-relaxed">
+                            Managed the development of autonomous driving algorithms for an unmanned ground vehicle. Conducted research and experimentation with object detection models to enhance navigation and decision-making capabilities.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-badge-sm">ROS</span>
+                            <span class="tech-badge-sm">Deep Learning</span>
+                            <span class="tech-badge-sm">Computer Vision</span>
+                            <span class="tech-badge-sm">2D LIDAR</span>
+                            <span class="tech-badge-sm">Python</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Train Ticketing System -->
+                <div class="project-card group">
+                    <div class="h-48 bg-gradient-to-br from-accent to-green-600 rounded-t-xl flex items-center justify-center text-6xl">
+                        🚂
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-display font-bold text-white mb-2 group-hover:text-accent transition-colors">Train Ticketing System</h3>
+                        <p class="text-sm text-accent font-semibold mb-3">Full-Stack Project | 2024-2025</p>
+                        <p class="text-slate-300 mb-4 leading-relaxed">
+                            Developed a full-stack train ticketing system leading a team of 4 people. Responsible for backend and frontend development using modern web technologies.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-badge-sm">Java Spring Boot</span>
+                            <span class="tech-badge-sm">React</span>
+                            <span class="tech-badge-sm">MySQL</span>
+                            <span class="tech-badge-sm">REST API</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Cybersecurity Threat Reporter -->
+                <div class="project-card group">
+                    <div class="h-48 bg-gradient-to-br from-secondary to-pink-600 rounded-t-xl flex items-center justify-center text-6xl">
+                        🔒
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-display font-bold text-white mb-2 group-hover:text-secondary transition-colors">AI Threat Reporter</h3>
+                        <p class="text-sm text-accent font-semibold mb-3">Research Project | 2025-Current</p>
+                        <p class="text-slate-300 mb-4 leading-relaxed">
+                            AI-driven cybersecurity threat detection and reporting system using LLM models to generate standards-compliant reports and provide automated threat analysis.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-badge-sm">LLM</span>
+                            <span class="tech-badge-sm">NLP</span>
+                            <span class="tech-badge-sm">Python</span>
+                            <span class="tech-badge-sm">Cybersecurity</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Backend Development -->
+                <div class="glass-card p-6 hover:shadow-xl hover:shadow-primary/20 transition-all">
+                    <div class="text-4xl mb-4">⚙️</div>
+                    <h3 class="text-xl font-display font-bold text-primary mb-4">Backend Development</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Java</span>
+                        <span class="skill-badge">Spring Boot</span>
+                        <span class="skill-badge">Oracle SQL</span>
+                        <span class="skill-badge">MySQL</span>
+                        <span class="skill-badge">REST API</span>
+                    </div>
+                </div>
+                
+                <!-- Frontend Development -->
+                <div class="glass-card p-6 hover:shadow-xl hover:shadow-secondary/20 transition-all">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-xl font-display font-bold text-secondary mb-4">Frontend Development</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">React</span>
+                        <span class="skill-badge">JavaScript</span>
+                        <span class="skill-badge">Tailwind CSS</span>
+                        <span class="skill-badge">HTML5</span>
+                        <span class="skill-badge">CSS3</span>
+                    </div>
+                </div>
+                
+                <!-- AI & Machine Learning -->
+                <div class="glass-card p-6 hover:shadow-xl hover:shadow-accent/20 transition-all">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-xl font-display font-bold text-accent mb-4">AI & Machine Learning</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">NLP</span>
+                        <span class="skill-badge">LLM</span>
+                        <span class="skill-badge">Deep Learning</span>
+                        <span class="skill-badge">Computer Vision</span>
+                        <span class="skill-badge">TensorFlow</span>
+                    </div>
+                </div>
+                
+                <!-- DevOps & Tools -->
+                <div class="glass-card p-6 hover:shadow-xl hover:shadow-primary/20 transition-all">
+                    <div class="text-4xl mb-4">🛠️</div>
+                    <h3 class="text-xl font-display font-bold text-primary mb-4">DevOps & Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Git</span>
+                        <span class="skill-badge">Octopus</span>
+                        <span class="skill-badge">TeamCity</span>
+                        <span class="skill-badge">DBRunner</span>
+                        <span class="skill-badge">CI/CD</span>
+                    </div>
+                </div>
+                
+                <!-- Robotics -->
+                <div class="glass-card p-6 hover:shadow-xl hover:shadow-secondary/20 transition-all">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h3 class="text-xl font-display font-bold text-secondary mb-4">Robotics</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">ROS</span>
+                        <span class="skill-badge">2D LIDAR</span>
+                        <span class="skill-badge">Autonomous Systems</span>
+                        <span class="skill-badge">Object Detection</span>
+                    </div>
+                </div>
+                
+                <!-- Methodologies -->
+                <div class="glass-card p-6 hover:shadow-xl hover:shadow-accent/20 transition-all">
+                    <div class="text-4xl mb-4">📋</div>
+                    <h3 class="text-xl font-display font-bold text-accent mb-4">Methodologies</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Agile</span>
+                        <span class="skill-badge">Scrum</span>
+                        <span class="skill-badge">Team Leadership</span>
+                        <span class="skill-badge">Project Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title">Education & Certifications</h2>
+            <div class="max-w-4xl mx-auto space-y-8">
+                <!-- University -->
+                <div class="glass-card p-8">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-display font-bold text-white mb-2">Bachelor of Science in Computer Engineering</h3>
+                            <p class="text-xl text-accent font-semibold">Kadir Has University</p>
+                        </div>
+                        <div class="text-slate-400">
+                            <span class="px-4 py-1 bg-primary/20 rounded-full text-sm">2022 - 2026</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-2xl">🎓</span>
+                            <span class="text-slate-300">GPA: <span class="text-accent font-bold">3.57</span></span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-2xl">🏆</span>
+                            <span class="text-slate-300">100% Merit Scholarship (ÖSYM)</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300">Currently in 4th year, specializing in AI, cybersecurity, and full-stack development.</p>
+                </div>
+                
+                <!-- Certifications -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6">
+                        <div class="text-3xl mb-3">📊</div>
+                        <h3 class="text-xl font-display font-bold text-white mb-2">Data Science & Machine Learning</h3>
+                        <p class="text-slate-400 text-sm mb-2">2024</p>
+                        <p class="text-slate-300">Advanced data science and ML techniques</p>
+                    </div>
+                    <div class="glass-card p-6">
+                        <div class="text-3xl mb-3">🗣️</div>
+                        <h3 class="text-xl font-display font-bold text-white mb-2">NLP Course - Datacamp</h3>
+                        <p class="text-slate-400 text-sm mb-2">30 hours | 2024</p>
+                        <p class="text-slate-300">Natural Language Processing and text analysis</p>
+                    </div>
+                </div>
+                
+                <!-- Additional Info -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-display font-bold text-white mb-3">🌍 International Experience</h3>
+                    <p class="text-slate-300">Developed English speaking and writing skills through university education and Work and Travel summer program in the United States.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card p-8 text-center">
+                    <p class="text-xl text-slate-300 mb-8">
+                        I'm always open to discussing new opportunities, interesting projects, or potential collaborations.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <a href="mailto:muratalkaptan1@gmail.com" class="contact-card group">
+                            <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">📧</div>
+                            <h3 class="font-semibold text-white mb-1">Email</h3>
+                            <p class="text-sm text-slate-400">muratalkaptan1@gmail.com</p>
+                        </a>
+                        <a href="tel:+905558896755" class="contact-card group">
+                            <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">📱</div>
+                            <h3 class="font-semibold text-white mb-1">Phone</h3>
+                            <p class="text-sm text-slate-400">+90 555 889 6755</p>
+                        </a>
+                        <a href="https://github.com/MuratAlkaptan" target="_blank" class="contact-card group">
+                            <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">💻</div>
+                            <h3 class="font-semibold text-white mb-1">GitHub</h3>
+                            <p class="text-sm text-slate-400">@MuratAlkaptan</p>
+                        </a>
+                    </div>
+                    <div class="flex items-center justify-center space-x-2 text-slate-400">
+                        <span class="text-2xl">📍</span>
+                        <span>Istanbul, Turkey</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-slate-400">
+                    © 2026 Murat Alkaptan. Built with ❤️ using HTML, CSS & JavaScript.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
